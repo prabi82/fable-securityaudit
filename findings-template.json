@@ -1,0 +1,43 @@
+{
+  "audit": {
+    "project": "",
+    "auditor": "fable-securityaudit",
+    "date": "",
+    "asvsLevel": "L2",
+    "detectedStacks": [],
+    "verdict": "NO-GO",
+    "verdictRationale": ""
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "",
+      "owasp": {
+        "top10": "A01:2021",
+        "apiTop10": null,
+        "asvs": "",
+        "wstg": null
+      },
+      "cvss": {
+        "score": 0,
+        "vector": "",
+        "severity": "Info"
+      },
+      "location": "path/to/file:line",
+      "evidence": "",
+      "impact": "",
+      "reproduction": "",
+      "remediation": "",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 1
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  }
+}

@@ -30,9 +30,28 @@ Work through the phases **in order**. Do not skip Phase 0 or Phase 1.
 | `references/classes/a01-broken-access-control.md` … `a10-ssrf.md` | Phase 3 — per-class hunt |
 | `references/report-template.md` | Phase 6 — deliverable format |
 | `references/remediation-playbook.md` | Phase 6 — fix patterns |
+| `references/tooling.md` | Phases 2–5 — scanners + Anthropic library routing |
 | `references/prompts.md` | When invoking this skill |
 | `scripts/scan.mjs` | Phase 2 — baseline automated scan |
 | `findings-template.json` | Phase 6 — machine-readable output |
+| `references/anthropic-cyber-skills/integration.md` | Any phase — combine with Anthropic skill library |
+| `references/anthropic-cyber-skills/skill-index.md` | Phases 2–6 — OWASP class → Anthropic skill routing |
+| `scripts/find-anthropic-skill.mjs` | When index is insufficient — search local Anthropic clone |
+
+### Anthropic Cybersecurity Skills (optional deep-dive library)
+
+Install separately — do not bundle all 817 skills:
+
+```bash
+npx skills add mukul975/Anthropic-Cybersecurity-Skills
+# or: git clone https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
+```
+
+**Progressive disclosure:** fable-securityaudit owns methodology (OWASP/ASVS/WSTG/verdict);
+load **1–3** Anthropic skills per class or phase for scanner setup, test procedure, or
+remediation depth. See `references/anthropic-cyber-skills/integration.md`. Audit remains
+evidence-based — use **testing-** skills for confirmation, **implementing-** skills for
+remediation advice (via `remediation-playbook.md`).
 
 ## Phase 0 — Recon and stack detection (mandatory)
 
@@ -71,6 +90,9 @@ Follow `references/threat-model.md`:
    `pip-audit`, `govulncheck`, OSV scanner, etc.).
 3. Treat automated hits as **candidates** — confirm in Phase 3 before reporting.
 4. Map dependency issues to **A06:2021 Vulnerable and Outdated Components**.
+5. Supplement with Anthropic vuln-management / devsecops skills from
+   `references/anthropic-cyber-skills/skill-index.md` when deeper scanner setup is needed
+   (Snyk, Trivy, Semgrep, etc.).
 
 ## Phase 3 — Manual review by OWASP Top 10
 
@@ -154,6 +176,8 @@ End the report with a ranked remediation roadmap (Priority 1 first).
 - **Standards over opinion.** Cite OWASP chapter and verse.
 - **Scope honesty.** Document what you could not test (no staging URL, no mobile build).
 - **No security theater.** Passing `npm audit` with zero manual review is not an audit.
+- **Anthropic skills on demand** — load deep-dive skills per OWASP class; never load the
+  full library; audit-only default still applies
 
 ## Deliverables
 

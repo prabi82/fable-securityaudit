@@ -108,3 +108,26 @@ For each fix:
 
 Re-audit is a separate task — do not self-declare GO.
 ```
+
+## Cursor — with Anthropic Cybersecurity Skills library
+
+```
+Use fable-securityaudit for a full OWASP production audit of {project} at {path}.
+
+Install/load Anthropic Cybersecurity Skills (mukul975/Anthropic-Cybersecurity-Skills).
+Route deep-dive procedures via references/anthropic-cyber-skills/skill-index.md — load
+1-3 Anthropic skills per OWASP class or phase as needed (testing- for confirmation,
+implementing- for remediation guidance).
+
+fable-securityaudit owns methodology, evidence requirements, and GO/NO-GO verdict.
+Audit only — do not modify code. Deliver SECURITY-AUDIT.md.
+```
+
+## Paperclip — Anthropic library note (add to agent skills)
+
+```
+Supplementary skill library: Anthropic Cybersecurity Skills
+Install: npx skills add mukul975/Anthropic-Cybersecurity-Skills
+Use fable-securityaudit references/anthropic-cyber-skills/skill-index.md for routing.
+Never load all 817 skills — progressive disclosure only.
+```

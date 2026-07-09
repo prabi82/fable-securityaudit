@@ -22,6 +22,24 @@ Fourth member of the fable family:
 - **Evidence-required:** no finding without file:line or HTTP reproduction
 - **Production verdict:** explicit **GO / CONDITIONAL GO / NO-GO** with CVSS-scored findings
 - **Audit-only by default:** does not modify application code unless remediation is requested
+- **Anthropic skill library integration:** routes to [Anthropic Cybersecurity
+  Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) for scanner setup,
+  test procedures, and remediation depth without duplicating the library
+
+## Anthropic Cybersecurity Skills
+
+fable-securityaudit is the **audit router**; Anthropic's repo is the **technique library**.
+
+```bash
+npx skills add mukul975/Anthropic-Cybersecurity-Skills
+node scripts/find-anthropic-skill.mjs /path/to/Anthropic-Cybersecurity-Skills --subdomain devsecops
+```
+
+| File | Purpose |
+|------|---------|
+| `references/anthropic-cyber-skills/integration.md` | How to combine both skill sets |
+| `references/anthropic-cyber-skills/skill-index.md` | Phase/OWASP class → Anthropic skill map |
+| `scripts/find-anthropic-skill.mjs` | Search local Anthropic clone by tag/subdomain/query |
 
 ## OWASP coverage matrix
 
@@ -42,8 +60,12 @@ fable-securityaudit/
 ├── SKILL.md                          # Lean phase router — start here
 ├── findings-template.json            # Machine-readable findings schema
 ├── scripts/
-│   └── scan.mjs                      # Baseline secret/dependency/risky-API scanner
+│   ├── scan.mjs                      # Baseline secret/dependency/risky-API scanner
+│   └── find-anthropic-skill.mjs      # Search Anthropic skill library clone
 └── references/
+    ├── anthropic-cyber-skills/
+    │   ├── integration.md            # fable + Anthropic library guide
+    │   └── skill-index.md            # Phase/OWASP → Anthropic skill routing
     ├── owasp/
     │   ├── top10-2021.md             # A01–A10 audit intent
     │   ├── api-top10-2023.md         # API1–API10 hunting focus
@@ -68,6 +90,7 @@ fable-securityaudit/
     ├── threat-model.md               # Phase 1 worksheet + ASVS level chooser
     ├── report-template.md            # SECURITY-AUDIT.md deliverable format
     ├── remediation-playbook.md       # Fix patterns by Proactive Control
+    ├── tooling.md                    # Scanners + Anthropic library routing
     └── prompts.md                    # Cursor / Paperclip invocation templates
 ```
 

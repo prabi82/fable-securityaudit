@@ -1,0 +1,3 @@
+# Working evidence from live audits — keep reports, drop raw artifacts
+audit-artifacts/
+SECURITY-AUDIT-FINDINGS.json

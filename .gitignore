@@ -1,4 +1,5 @@
 # Security audit reports — do not commit
 SECURITY-AUDIT-*.md
-SECURITY-AUDIT-FINDINGS-*.json
+SECURITY-AUDIT-FINDINGS*.json
+findings.json
 audit-artifacts/

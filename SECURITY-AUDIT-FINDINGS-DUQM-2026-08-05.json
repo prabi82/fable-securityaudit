@@ -1,0 +1,245 @@
+{
+  "audit": {
+    "project": "DUQM",
+    "airportLabel": "DUQM",
+    "primaryUrl": "https://www.duqmairport.co.om",
+    "auditor": "fable-securityaudit",
+    "date": "2026-08-05",
+    "timezone": "Asia/Muscat",
+    "asvsLevel": "L2",
+    "detectedStacks": ["php-yii2-advanced", "cloudflare", "plesk"],
+    "verdict": "CONDITIONAL GO",
+    "verdictRationale": "No Critical findings. High F-001 (public DuqmAdmin login) has interim reCAPTCHA v3 + CSRF + Cloudflare mitigations but lacks VPN/IP allowlist/MFA required for ASVS L2 airport CMS. Medium findings on login 500 disclosure and CSP unsafe-inline. No confirmed SEO cloaking or on-site spam."
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Yii2 admin login publicly exposed at /duqumAdmin/site/login",
+      "owasp": {
+        "top10": "A01:2021",
+        "top10Secondary": "A07:2021",
+        "apiTop10": null,
+        "asvs": "V2.1 / V4.1 / V14.4.3",
+        "wstg": "WSTG-CONF-06, WSTG-ATHN-04"
+      },
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "High"
+      },
+      "location": "GET https://www.duqmairport.co.om/duqumAdmin/site/login",
+      "evidence": "HTTP 200 Sign In form with LoginForm[username]/LoginForm[password], _csrf-backend, reCAPTCHA v3 sitekey 6LcnG2st…; cookies advanced-backend/_csrf-backend Secure;HttpOnly;SameSite=Lax",
+      "impact": "Internet-scale credential stuffing against airport CMS administrators; post-auth content integrity risk.",
+      "reproduction": "Open /duqumAdmin/site/login unauthenticated; confirm DuqmAdmin Sign In UI. Do not attempt password guessing.",
+      "remediation": "Restrict /duqumAdmin and /backend/web via Cloudflare Access/VPN/IP allowlist; enforce MFA; prefer separate admin hostname.",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 1
+    },
+    {
+      "id": "F-002",
+      "title": "Invalid admin login POST returns HTTP 500 with Yii backend disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V7.4.1, V14.3.2",
+        "wstg": "WSTG-ERRH-01, WSTG-ERRH-02"
+      },
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Medium"
+      },
+      "location": "POST https://www.duqmairport.co.om/duqumAdmin/site/login",
+      "evidence": "Single probe with invalid g-recaptcha-response → HTTP 500 title Error (#2); body references /backend/web/css/site.css, Version 2.0, AdminLTE demo widgets. Artifact: audit-artifacts/DUQM-2026-08-05/login-post-error.html",
+      "impact": "Information disclosure of Yii backend layout/version; noisy failure mode under bot traffic.",
+      "reproduction": "GET login for CSRF; POST nonexistent user + invalid password + invalid reCAPTCHA token once; observe 500 Yii error page.",
+      "remediation": "Return generic auth/CAPTCHA failure on login form; disable debug chrome; do not expose /backend/web assets or version strings on failure.",
+      "proactiveControl": "C10",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-003",
+      "title": "Content-Security-Policy allows unsafe-inline scripts/styles",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02, WSTG-CLNT-03"
+      },
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "Response Content-Security-Policy header on / /en /ar and admin login",
+      "evidence": "script-src includes 'unsafe-inline'; style-src includes 'unsafe-inline' alongside useful object-src/frame-ancestors constraints",
+      "impact": "Weakens XSS containment if an injection path appears.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/ | grep -i content-security-policy",
+      "remediation": "Adopt nonce or hash-based CSP; remove 'unsafe-inline'; consider strict-dynamic.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-004",
+      "title": "X-Powered-By: PleskLin technology disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.3.3",
+        "wstg": "WSTG-INFO-08"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "HTTP response headers",
+      "evidence": "x-powered-by: PleskLin on HTML responses behind Cloudflare",
+      "impact": "Fingerprinting aid for Plesk/PHP-targeted scans.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/",
+      "remediation": "Disable X-Powered-By at Plesk/origin.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 5
+    },
+    {
+      "id": "F-005",
+      "title": "Public /backend/web/ path discloses Yii2 Advanced backend layout",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.5.1",
+        "wstg": "WSTG-INFO-02, WSTG-CONF-06"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "GET /backend/web → /backend/web/ → /duqumAdmin/site/login",
+      "evidence": "301/302 chain confirms Yii Advanced backend web root publicly reachable; no redirect loop (unlike some sibling portals)",
+      "impact": "Minor reconnaissance / alternate admin alias discovery.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/backend/web/",
+      "remediation": "Block /backend/* at Cloudflare for public internet; keep single Access-protected admin entry.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 4
+    },
+    {
+      "id": "F-006",
+      "title": "Aging AdminLTE 2.4.18 on admin login surface",
+      "owasp": {
+        "top10": "A06:2021",
+        "apiTop10": null,
+        "asvs": "V14.2.1",
+        "wstg": "WSTG-INFO-08"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "cdnjs admin-lte/2.4.18 assets on /duqumAdmin/site/login",
+      "evidence": "AdminLTE 2.4.18 + Font Awesome 4.7.0; frontend jQuery 3.7.1 current",
+      "impact": "Potential future known-vulnerability exposure on admin UI stack; none demonstrated this run.",
+      "reproduction": "View-source admin login CDN stylesheet/script tags.",
+      "remediation": "Upgrade admin UI dependencies; add SRI where CDN used.",
+      "proactiveControl": "C2",
+      "status": "open",
+      "priority": 6
+    },
+    {
+      "id": "F-007",
+      "title": "Residual /ckfinder/SADF.php path still present (HTTP 403)",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V12.5 / V14.3",
+        "wstg": "WSTG-CONF-05"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "GET /ckfinder/SADF.php",
+      "evidence": "HTTP 403 clean Plesk Forbidden page; no SADF beacon in admin login HTML; /sec/ also clean 403",
+      "impact": "Residual webshell path name may attract scanners; currently blocked.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/ckfinder/SADF.php",
+      "remediation": "Delete residual files from origin disk; retain deny rules.",
+      "proactiveControl": "C5",
+      "status": "mitigated",
+      "priority": 6
+    },
+    {
+      "id": "F-008",
+      "title": "Crawler differential benign CSS height variance (not cloaking)",
+      "owasp": {
+        "top10": null,
+        "apiTop10": null,
+        "asvs": null,
+        "wstg": "WSTG-INFO-01"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "/, /en, /ar Googlebot vs browser",
+      "evidence": "Identical titles; spam=false; normalized diff only .flight_status_part::before height % (e.g. 94% vs 88%); admin login hashes match after CSRF normalize",
+      "impact": "None — negative finding documenting absence of SEO cloaking.",
+      "reproduction": "node scripts/crawler-differential.mjs https://www.duqmairport.co.om/ … then normalize cache-busters/CSRF",
+      "remediation": "No action required for cloaking; optional stabilize inline CSS generation.",
+      "proactiveControl": "C5",
+      "status": "accepted",
+      "priority": 7
+    },
+    {
+      "id": "F-009",
+      "title": "Indexed-spam SERP checks incomplete (CAPTCHA); on-page clean",
+      "owasp": {
+        "top10": null,
+        "apiTop10": null,
+        "asvs": null,
+        "wstg": null
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "Google/Bing site:duqmairport.co.om queries; live HTML / /en /ar",
+      "evidence": "Browser CAPTCHA on Google/Bing; DDG 0 titles with query-echo spamHits (false positives); live HTML no KLIK365/POLA777/slot/judi/casino markers",
+      "impact": "Monitoring gap only; no confirmed indexed spam this run.",
+      "reproduction": "Open Google site: queries in interactive browser; review live HTML.",
+      "remediation": "Periodic human SERP review / Search Console monitoring.",
+      "proactiveControl": "C9",
+      "status": "open",
+      "priority": 7
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 2,
+    "info": 4
+  },
+  "positiveControls": [
+    "HSTS preload",
+    "Secure;HttpOnly;SameSite=Lax cookies (frontend+backend)",
+    "security.txt present (Expires 2027-07-29)",
+    "Clean 403 on /sec/ and /ckfinder/SADF.php",
+    "No SADF beacon on admin login",
+    "TRACE 405",
+    "No on-page SEO spam"
+  ],
+  "artifacts": [
+    "SECURITY-AUDIT-DUQM-2026-08-05.md",
+    "SECURITY-AUDIT-FINDINGS-DUQM-2026-08-05.json",
+    "audit-artifacts/DUQM-2026-08-05/"
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "audit": {
+    "project": "SUHAR",
+    "airportLabel": "SUHAR",
+    "primaryUrl": "https://www.suharairport.co.om",
+    "auditor": "fable-securityaudit",
+    "date": "2026-08-06",
+    "timezone": "Asia/Muscat",
+    "asvsLevel": "L2",
+    "detectedStacks": ["php-yii2-advanced", "cloudflare", "plesk"],
+    "verdict": "CONDITIONAL GO",
+    "verdictRationale": "No Critical findings. High F-001 (public SoharAdmin login) has interim reCAPTCHA v3 + CSRF + Cloudflare mitigations but lacks VPN/IP allowlist/MFA required for ASVS L2 airport CMS. Medium findings on login 500 disclosure, frontend CSP upgrade-only, and admin CSP unsafe-inline. No confirmed SEO cloaking or on-site spam."
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Yii2 admin login publicly exposed at /soharAdmin/site/login",
+      "owasp": {
+        "top10": "A01:2021",
+        "top10Secondary": "A07:2021",
+        "apiTop10": null,
+        "asvs": "V2.1 / V4.1 / V14.4.3",
+        "wstg": "WSTG-CONF-06, WSTG-ATHN-04"
+      },
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "High"
+      },
+      "location": "GET https://www.suharairport.co.om/soharAdmin/site/login",
+      "evidence": "HTTP 200 Sign In form with LoginForm[username]/LoginForm[password], _csrf-backend, reCAPTCHA v3 sitekey 6LcnG2st…; aliases /soharAdmin and /backend/web/ also serve login. Artifact: audit-artifacts/SUHAR-2026-08-06/admin-login.html",
+      "impact": "Internet-scale credential stuffing against airport CMS administrators; post-auth content integrity risk.",
+      "reproduction": "Open /soharAdmin/site/login unauthenticated; confirm SoharAdmin Sign In UI. Do not attempt password guessing.",
+      "remediation": "Restrict /soharAdmin and /backend/web via Cloudflare Access/VPN/IP allowlist; enforce MFA; prefer separate admin hostname; Disallow admin in robots.txt.",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 1
+    },
+    {
+      "id": "F-002",
+      "title": "Invalid admin login POST returns HTTP 500 with Yii backend disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V7.4.1, V14.3.2",
+        "wstg": "WSTG-ERRH-01, WSTG-ERRH-02"
+      },
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Medium"
+      },
+      "location": "POST https://www.suharairport.co.om/soharAdmin/site/login",
+      "evidence": "Single probe with invalid g-recaptcha-response → HTTP 500 title Error (#2); body references /backend/web/css/site.css, Version 2.0, AdminLTE demo widgets. Artifact: audit-artifacts/SUHAR-2026-08-06/login-post-error.html",
+      "impact": "Information disclosure of Yii backend layout/version; noisy failure mode under bot traffic.",
+      "reproduction": "GET login for CSRF; POST nonexistent user + invalid password + invalid reCAPTCHA token once; observe 500 Yii error page.",
+      "remediation": "Return generic auth/CAPTCHA failure on login form; disable debug chrome; do not expose /backend/web assets or version strings on failure.",
+      "proactiveControl": "C10",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-003",
+      "title": "Frontend Content-Security-Policy is only upgrade-insecure-requests",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02, WSTG-CLNT-03"
+      },
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "Response Content-Security-Policy header on / /en /ar",
+      "evidence": "content-security-policy: upgrade-insecure-requests",
+      "impact": "Weak XSS containment if an injection path appears on the public site.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/en | grep -i content-security-policy",
+      "remediation": "Deploy restrictive frontend CSP with nonce/hash scripts; object-src 'none'; frame-ancestors 'self'.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-004",
+      "title": "Admin Content-Security-Policy allows unsafe-inline scripts/styles",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02, WSTG-CLNT-03"
+      },
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "Response Content-Security-Policy header on /soharAdmin/site/login",
+      "evidence": "script-src includes 'unsafe-inline'; style-src includes 'unsafe-inline' alongside object-src/frame-ancestors constraints",
+      "impact": "Weakens XSS containment on the privileged admin surface.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/soharAdmin/site/login | grep -i content-security-policy",
+      "remediation": "Adopt nonce or hash-based CSP; remove 'unsafe-inline'; consider strict-dynamic.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 4
+    },
+    {
+      "id": "F-005",
+      "title": "X-Powered-By: PleskLin technology disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.3.3",
+        "wstg": "WSTG-INFO-08"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "HTTP response headers",
+      "evidence": "x-powered-by: PleskLin on HTML responses behind Cloudflare",
+      "impact": "Fingerprinting aid for Plesk/PHP-targeted scans.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/en",
+      "remediation": "Disable X-Powered-By at Plesk/origin.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 7
+    },
+    {
+      "id": "F-006",
+      "title": "Admin session cookie advanced-backend missing SameSite",
+      "owasp": {
+        "top10": "A05:2021",
+        "top10Secondary": "A07:2021",
+        "apiTop10": null,
+        "asvs": "V3.3.1 / V3.4.2",
+        "wstg": "WSTG-SESS-02"
+      },
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "Set-Cookie: advanced-backend on /soharAdmin/site/login",
+      "evidence": "advanced-backend=...; path=/; secure; HttpOnly (no SameSite); _csrf-backend includes SameSite=Lax",
+      "impact": "Weaker CSRF/session-riding posture on admin session cookie versus frontend.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/soharAdmin/site/login | grep -i set-cookie",
+      "remediation": "Set SameSite=Lax or Strict on advanced-backend in Yii cookie config.",
+      "proactiveControl": "C7",
+      "status": "open",
+      "priority": 5
+    },
+    {
+      "id": "F-007",
+      "title": "robots.txt allows full crawl including admin paths",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.5.1",
+        "wstg": "WSTG-INFO-01, WSTG-CONF-06"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "https://www.suharairport.co.om/robots.txt",
+      "evidence": "User-agent: *\\nAllow: / (22 bytes); no Disallow for /soharAdmin/ or /backend/",
+      "impact": "Increases crawler discovery/indexing likelihood of public admin login (compounds F-001).",
+      "reproduction": "curl -s https://www.suharairport.co.om/robots.txt",
+      "remediation": "Disallow /soharAdmin/ and /backend/; still enforce edge access control for F-001.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 6
+    },
+    {
+      "id": "F-008",
+      "title": "Public /en/search returns HTTP 500",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V7.4.1",
+        "wstg": "WSTG-ERRH-01"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "n/a",
+        "severity": "Info"
+      },
+      "location": "GET https://www.suharairport.co.om/en/search",
+      "evidence": "HTTP 500 title Error (#2); generic site error chrome; no stack/path leak observed. Artifact: audit-artifacts/SUHAR-2026-08-06/en-search-500.html",
+      "impact": "Broken search UX; unhandled exception path in production.",
+      "reproduction": "Open /en/search with or without query parameters.",
+      "remediation": "Fix search action; return controlled 200/400 responses.",
+      "proactiveControl": "C10",
+      "status": "open",
+      "priority": 8
+    },
+    {
+      "id": "F-009",
+      "title": "Missing /.well-known/security.txt",
+      "owasp": {
+        "top10": "A09:2021",
+        "apiTop10": null,
+        "asvs": "V14.1",
+        "wstg": "WSTG-INFO-02"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "n/a",
+        "severity": "Info"
+      },
+      "location": "GET https://www.suharairport.co.om/.well-known/security.txt",
+      "evidence": "HTTP 404 Not Found (#404)",
+      "impact": "No standardized public security contact for responsible disclosure.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/.well-known/security.txt",
+      "remediation": "Publish RFC 9116 security.txt with contact, policy, and expiry.",
+      "proactiveControl": "C9",
+      "status": "open",
+      "priority": 9
+    },
+    {
+      "id": "F-010",
+      "title": "Residual /ckfinder/SADF.php path returns edge 403",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V12.5 / V14.5",
+        "wstg": "WSTG-CONF-05"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "n/a",
+        "severity": "Info"
+      },
+      "location": "GET https://www.suharairport.co.om/ckfinder/SADF.php",
+      "evidence": "HTTP 403 Forbidden (795 bytes); no SQL/path leak. /ckfinder/ also 403.",
+      "impact": "Residual webshell-path marker; low risk while edge-blocked.",
+      "reproduction": "curl -sI https://www.suharairport.co.om/ckfinder/SADF.php",
+      "remediation": "Confirm origin delete of SADF/ckfinder artifacts; retain WAF deny; prefer 404 after deletion.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 10
+    },
+    {
+      "id": "F-011",
+      "title": "Public /backend/web/ path discloses Yii2 Advanced backend login layout",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.5.1",
+        "wstg": "WSTG-INFO-02, WSTG-CONF-06"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "n/a",
+        "severity": "Info"
+      },
+      "location": "GET https://www.suharairport.co.om/backend/web/",
+      "evidence": "Serves Sign In UI equivalent to /soharAdmin/site/login (Yii2 Advanced backend)",
+      "impact": "Framework fingerprinting; simplifies targeting of F-001.",
+      "reproduction": "Open /backend/web/ unauthenticated.",
+      "remediation": "Block /backend/ at edge as part of F-001 remediation.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 11
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 3,
+    "info": 4
+  },
+  "seo": {
+    "cloakingConfirmed": false,
+    "onPageSpamConfirmed": false,
+    "crawlerDifferential": "Titles match across browser/Googlebot/Bingbot; Googlebot Smartphone matches mobile browser layout; residual hash diffs = cache-busters/CSRF",
+    "indexedSpam": "DDG spamHits with zero titles treated as false positives; live HTML clean of POLA777/KLIK365/casino brands"
+  }
+}

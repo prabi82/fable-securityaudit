@@ -1,0 +1,25 @@
+HTTP/2 200 
+date: Mon, 10 Aug 2026 18:02:08 GMT
+content-type: image/vnd.microsoft.icon
+content-length: 318
+server: cloudflare
+strict-transport-security: max-age=31536000
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+content-security-policy: frame-ancestors 'self'
+permissions-policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()
+last-modified: Tue, 10 Mar 2026 07:00:51 GMT
+etag: "13e-64ca61470362c"
+accept-ranges: bytes
+cache-control: max-age=604800
+expires: Sat, 15 Aug 2026 08:00:35 GMT
+x-powered-by: PleskLin
+age: 208895
+cf-cache-status: HIT
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=5GRL%2Fx5leRUO52kMs%2Bxr%2FChKnNK%2Fh%2FZobaqnqt1ZDeG0vOT1ecPD%2FInoKj0LZFEmRkcWq0g0%2BnCnJBrSGgjiemvnPDSaWnJLy7PwQNGh95UnFF1kol5t5576dmpUR7qawtcwYZXhqhCy7A%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a290e8e9af1c0814-IAD
+alt-svc: h3=":443"; ma=86400
+

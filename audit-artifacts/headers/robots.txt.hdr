@@ -1,0 +1,22 @@
+HTTP/2 200 
+date: Mon, 10 Aug 2026 18:02:08 GMT
+content-type: text/plain
+server: cloudflare
+strict-transport-security: max-age=31536000
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()
+last-modified: Thu, 30 Jul 2026 07:49:56 GMT
+etag: W/"d7-657cf5173ed9d"
+cache-control: max-age=604800
+expires: Wed, 12 Aug 2026 13:23:07 GMT
+x-powered-by: PleskLin
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bb5XRLPOALaLioEqtizGCU0DWqyKNqVsggcPvNMMKIi8iaDJ8YZ0qUrcS%2BKaii7QUXGIkSrTmO1NA%2F4tovyRHJQPkQiiz4%2BFsf%2FngHlD7bvLlNWOYkLY1ltq1ytT967bkCv1e9fe0C5f%2FA%3D%3D"}]}
+age: 448744
+cf-cache-status: HIT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a290e8e96d2912ce-IAD
+alt-svc: h3=":443"; ma=86400
+

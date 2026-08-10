@@ -1,0 +1,416 @@
+{
+  "tool": "crawler-differential",
+  "generatedAt": "2026-08-10T18:01:35.697Z",
+  "urls": [
+    {
+      "url": "https://www.muscatairport.co.om/",
+      "results": [
+        {
+          "persona": "browser",
+          "url": "https://www.muscatairport.co.om/",
+          "status": 403,
+          "bytes": 5649,
+          "title": "Just a moment...",
+          "hash": "51f071f1b62e7e0e",
+          "ms": 88,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebot",
+          "url": "https://www.muscatairport.co.om/",
+          "status": 403,
+          "bytes": 5542,
+          "title": "Just a moment...",
+          "hash": "cff423f1c186a9f4",
+          "ms": 38,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebotSmart",
+          "url": "https://www.muscatairport.co.om/",
+          "status": 403,
+          "bytes": 5840,
+          "title": "Just a moment...",
+          "hash": "49ec8cf637cabb34",
+          "ms": 26,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "bingbot",
+          "url": "https://www.muscatairport.co.om/",
+          "status": 403,
+          "bytes": 5542,
+          "title": "Just a moment...",
+          "hash": "9b7a7384899ad467",
+          "ms": 43,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebot and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebotSmart and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "bingbot and browser both received bot-management challenge — differential inconclusive from this network"
+        }
+      ]
+    },
+    {
+      "url": "https://www.muscatairport.co.om/en",
+      "results": [
+        {
+          "persona": "browser",
+          "url": "https://www.muscatairport.co.om/en",
+          "status": 403,
+          "bytes": 5655,
+          "title": "Just a moment...",
+          "hash": "d44f0e58016ccf63",
+          "ms": 32,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebot",
+          "url": "https://www.muscatairport.co.om/en",
+          "status": 403,
+          "bytes": 5569,
+          "title": "Just a moment...",
+          "hash": "e09a2d5579f3c9a1",
+          "ms": 28,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebotSmart",
+          "url": "https://www.muscatairport.co.om/en",
+          "status": 403,
+          "bytes": 5846,
+          "title": "Just a moment...",
+          "hash": "c2fb1e76cd8ac923",
+          "ms": 26,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "bingbot",
+          "url": "https://www.muscatairport.co.om/en",
+          "status": 403,
+          "bytes": 5548,
+          "title": "Just a moment...",
+          "hash": "f5c74e939e6caf4e",
+          "ms": 26,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebot and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebotSmart and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "bingbot and browser both received bot-management challenge — differential inconclusive from this network"
+        }
+      ]
+    },
+    {
+      "url": "https://www.muscatairport.co.om/ar",
+      "results": [
+        {
+          "persona": "browser",
+          "url": "https://www.muscatairport.co.om/ar",
+          "status": 403,
+          "bytes": 5655,
+          "title": "Just a moment...",
+          "hash": "4499cd0fe8e0ae33",
+          "ms": 36,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebot",
+          "url": "https://www.muscatairport.co.om/ar",
+          "status": 403,
+          "bytes": 5548,
+          "title": "Just a moment...",
+          "hash": "aee52da24e35dc90",
+          "ms": 29,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebotSmart",
+          "url": "https://www.muscatairport.co.om/ar",
+          "status": 403,
+          "bytes": 5846,
+          "title": "Just a moment...",
+          "hash": "1d72311ec358ae0c",
+          "ms": 37,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "bingbot",
+          "url": "https://www.muscatairport.co.om/ar",
+          "status": 403,
+          "bytes": 5569,
+          "title": "Just a moment...",
+          "hash": "55e5085936bc4ac4",
+          "ms": 32,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebot and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebotSmart and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "bingbot and browser both received bot-management challenge — differential inconclusive from this network"
+        }
+      ]
+    },
+    {
+      "url": "https://www.muscatairport.co.om/musdmin/",
+      "results": [
+        {
+          "persona": "browser",
+          "url": "https://www.muscatairport.co.om/musdmin/",
+          "status": 403,
+          "bytes": 5673,
+          "title": "Just a moment...",
+          "hash": "b6f54814da772eb1",
+          "ms": 36,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebot",
+          "url": "https://www.muscatairport.co.om/musdmin/",
+          "status": 403,
+          "bytes": 5587,
+          "title": "Just a moment...",
+          "hash": "5dfd0e859f9687dd",
+          "ms": 31,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "googlebotSmart",
+          "url": "https://www.muscatairport.co.om/musdmin/",
+          "status": 403,
+          "bytes": 5886,
+          "title": "Just a moment...",
+          "hash": "8f58914c28039f6f",
+          "ms": 29,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        },
+        {
+          "persona": "bingbot",
+          "url": "https://www.muscatairport.co.om/musdmin/",
+          "status": 403,
+          "bytes": 5587,
+          "title": "Just a moment...",
+          "hash": "906d05f3389c3943",
+          "ms": 45,
+          "cfMitigated": "challenge",
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": true,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebot and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "googlebotSmart and browser both received bot-management challenge — differential inconclusive from this network"
+        },
+        {
+          "severity": "Info",
+          "code": "BOTH_CHALLENGED",
+          "detail": "bingbot and browser both received bot-management challenge — differential inconclusive from this network"
+        }
+      ]
+    },
+    {
+      "url": "https://www.muscatairport.co.om/.well-known/security.txt",
+      "results": [
+        {
+          "persona": "browser",
+          "url": "https://www.muscatairport.co.om/.well-known/security.txt",
+          "status": 404,
+          "bytes": 65837,
+          "title": "Not Found (#404)",
+          "hash": "2f670b027a5cccc2",
+          "ms": 1362,
+          "cfMitigated": null,
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": false,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0,shrink-to-fit=no, user-scalable=no\" /"
+        },
+        {
+          "persona": "googlebot",
+          "url": "https://www.muscatairport.co.om/.well-known/security.txt",
+          "status": 404,
+          "bytes": 65837,
+          "title": "Not Found (#404)",
+          "hash": "852d959b31debb37",
+          "ms": 830,
+          "cfMitigated": null,
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": false,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0,shrink-to-fit=no, user-scalable=no\" /"
+        },
+        {
+          "persona": "googlebotSmart",
+          "url": "https://www.muscatairport.co.om/.well-known/security.txt",
+          "status": 404,
+          "bytes": 65837,
+          "title": "Not Found (#404)",
+          "hash": "b8bfd7602a3d3749",
+          "ms": 878,
+          "cfMitigated": null,
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": false,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0,shrink-to-fit=no, user-scalable=no\" /"
+        },
+        {
+          "persona": "bingbot",
+          "url": "https://www.muscatairport.co.om/.well-known/security.txt",
+          "status": 404,
+          "bytes": 65837,
+          "title": "Not Found (#404)",
+          "hash": "1955e72c6d1fc4e8",
+          "ms": 832,
+          "cfMitigated": null,
+          "server": "cloudflare",
+          "poweredBy": null,
+          "spamHit": false,
+          "challenge": false,
+          "sample": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0,shrink-to-fit=no, user-scalable=no\" /"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "Medium",
+          "code": "CONTENT_DIVERGENCE",
+          "detail": "googlebot body hash/title diverges from browser (bot title=\"Not Found (#404)\" browser title=\"Not Found (#404)\")"
+        },
+        {
+          "severity": "Medium",
+          "code": "CONTENT_DIVERGENCE",
+          "detail": "googlebotSmart body hash/title diverges from browser (bot title=\"Not Found (#404)\" browser title=\"Not Found (#404)\")"
+        },
+        {
+          "severity": "Medium",
+          "code": "CONTENT_DIVERGENCE",
+          "detail": "bingbot body hash/title diverges from browser (bot title=\"Not Found (#404)\" browser title=\"Not Found (#404)\")"
+        }
+      ]
+    }
+  ]
+}

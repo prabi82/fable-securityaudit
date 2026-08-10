@@ -1,0 +1,65 @@
+{
+  "tool": "spam-site-queries",
+  "domain": "muscatairport.co.om",
+  "generatedAt": "2026-08-10T18:01:35.696Z",
+  "manualReviewUrls": {
+    "google": [
+      "https://www.google.com/search?q=site%3Amuscatairport.co.om",
+      "https://www.google.com/search?q=site%3Awww.muscatairport.co.om",
+      "https://www.google.com/search?q=%22KLIK365%22%20site%3Amuscatairport.co.om",
+      "https://www.google.com/search?q=%22POLA777%22%20site%3Amuscatairport.co.om",
+      "https://www.google.com/search?q=%22slot%22%20site%3Amuscatairport.co.om",
+      "https://www.google.com/search?q=%22parlay%22%20site%3Amuscatairport.co.om"
+    ],
+    "bing": [
+      "https://www.bing.com/search?q=site%3Amuscatairport.co.om",
+      "https://www.bing.com/search?q=site%3Awww.muscatairport.co.om",
+      "https://www.bing.com/search?q=%22KLIK365%22%20site%3Amuscatairport.co.om",
+      "https://www.bing.com/search?q=%22POLA777%22%20site%3Amuscatairport.co.om",
+      "https://www.bing.com/search?q=%22slot%22%20site%3Amuscatairport.co.om",
+      "https://www.bing.com/search?q=%22parlay%22%20site%3Amuscatairport.co.om"
+    ]
+  },
+  "probes": [
+    {
+      "query": "site:muscatairport.co.om",
+      "status": 202,
+      "titles": [],
+      "snippets": [],
+      "spamHits": []
+    },
+    {
+      "query": "\"POLA777\" site:muscatairport.co.om",
+      "status": 202,
+      "titles": [],
+      "snippets": [],
+      "spamHits": [
+        "POLA777"
+      ]
+    },
+    {
+      "query": "\"KLIK365\" site:muscatairport.co.om",
+      "status": 202,
+      "titles": [],
+      "snippets": [],
+      "spamHits": [
+        "KLIK365"
+      ]
+    },
+    {
+      "query": "site:muscatairport.co.om slot OR casino OR judi",
+      "status": 202,
+      "titles": [],
+      "snippets": [],
+      "spamHits": [
+        "slot",
+        "judi",
+        "casino"
+      ]
+    }
+  ],
+  "summary": {
+    "spamSignalsDetected": true,
+    "recommendation": "Confirm in Google Search Console; request removals; hunt UA-based cloaking and residual webshells"
+  }
+}

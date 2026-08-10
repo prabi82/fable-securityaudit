@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.muscatairport.co.om/sitemap.xml
+
+Disallow: /webanalyze/
+Disallow: /siteguarding_tools.php
+Disallow: /ckfinder/
+Disallow: /musdmin/
+Disallow: /vendor/
+Disallow: /cgi-bin/

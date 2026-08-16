@@ -1,0 +1,329 @@
+{
+  "audit": {
+    "project": "OMANAIRPORTS",
+    "airportLabel": "OMANAIRPORTS",
+    "primaryUrl": "https://www.omanairports.co.om",
+    "auditor": "fable-securityaudit",
+    "date": "2026-08-16",
+    "timezone": "Asia/Muscat",
+    "priorAudit": "2026-08-09",
+    "asvsLevel": "L2",
+    "detectedStacks": [
+      "php-yii2-advanced",
+      "ckfinder-2.4.1",
+      "cloudflare",
+      "plesk"
+    ],
+    "dynamicTesting": "performed-non-destructive",
+    "verdict": "NO-GO",
+    "verdictRationale": "One open High finding without adequate ASVS L2 compensating controls: internet-exposed corporate admin authentication (F-001). Medium issues include outdated CKFinder 2.4.1 surface, weak CSP, open-redirect candidate, and incomplete session cookie flags. Prior High SADF.php beacon remains mitigated on the public surface (F-009) but still needs operator forensic closure."
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Corporate admin login publicly exposed on the internet",
+      "owasp": {
+        "top10": "A01:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-06"
+      },
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "High"
+      },
+      "location": "https://www.omanairports.co.om/corporateAdmin/site/login",
+      "evidence": "Unauthenticated GET /corporateAdmin redirects to OmanAdmin Sign In UI with username/password + reCAPTCHA; empty POST without CSRF returns 400; no VPN/MFA evidence; robots Disallow is not access control",
+      "impact": "Internet-scale credential attacks against airport corporate CMS",
+      "reproduction": "Open /corporateAdmin without credentials; observe OmanAdmin Sign In form",
+      "remediation": "Cloudflare Access / VPN / IP allowlist; enforce MFA; separate admin hostname",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 1
+    },
+    {
+      "id": "F-002",
+      "title": "Outdated CKFinder 2.x UI and connector publicly reachable",
+      "owasp": {
+        "top10": "A06:2021",
+        "apiTop10": null,
+        "asvs": "V14.2.1",
+        "wstg": "WSTG-CONF-05"
+      },
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Medium"
+      },
+      "location": "/ckfinder/ckfinder.html , /ckfinder/ckfinder.js , connector.php , license.txt",
+      "evidence": "ckfinder.js CKFinder.version='2.4.1' copyright 2003-2014; license.txt CKFinder 2.3; UI HTTP 200; connector Init returns Error 500; config.php HTTP 500 sets PHPSESSID without Secure/SameSite",
+      "impact": "Exposed outdated file-manager attack surface even if listing currently unauthorized",
+      "reproduction": "Anonymous GET of ckfinder.html/js/license/connector commands",
+      "remediation": "Block public /ckfinder; upgrade/replace; deny PHP in userfiles",
+      "proactiveControl": "C6",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-003",
+      "title": "Weak Content-Security-Policy (upgrade-insecure-requests only)",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02"
+      },
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "Content-Security-Policy response header",
+      "evidence": "content-security-policy: upgrade-insecure-requests",
+      "impact": "No script/style source restriction; weak XSS defense-in-depth",
+      "reproduction": "curl -I https://www.omanairports.co.om/en",
+      "remediation": "Deploy restrictive CSP with nonces/allowlists and reporting",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-004",
+      "title": "Admin returnUrl reflected into login form action (open-redirect candidate)",
+      "owasp": {
+        "top10": "A01:2021",
+        "apiTop10": null,
+        "asvs": "V5.1.5",
+        "wstg": "WSTG-CLNT-04"
+      },
+      "cvss": {
+        "score": 4.7,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "/corporateAdmin/site/login?returnUrl=",
+      "evidence": "External and protocol-relative returnUrl echoed into form action attribute",
+      "impact": "Phishing/open-redirect risk if honored post-authentication",
+      "reproduction": "GET login?returnUrl=https://evil.example/ and inspect form action",
+      "remediation": "Allowlist same-origin relative paths only",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-005",
+      "title": "Insecure session cookie flags on PHPSESSID and advanced-backend",
+      "owasp": {
+        "top10": "A02:2021",
+        "apiTop10": null,
+        "asvs": "V3.4.1",
+        "wstg": "WSTG-SESS-02"
+      },
+      "cvss": {
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "severity": "Medium"
+      },
+      "location": "Set-Cookie: PHPSESSID; Set-Cookie: advanced-backend",
+      "evidence": "PHPSESSID missing Secure/SameSite on CKFinder config.php and connector.php; advanced-backend missing SameSite on login 200",
+      "impact": "Elevated session leakage/CSRF risk vs frontend cookies which set SameSite=Lax",
+      "reproduction": "Capture Set-Cookie on /ckfinder/config.php, connector.php, and /corporateAdmin/site/login",
+      "remediation": "Secure; HttpOnly; SameSite=Lax|Strict on all session cookies",
+      "proactiveControl": "C2",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-006",
+      "title": "Improper input handling on news id yields HTTP 500",
+      "owasp": {
+        "top10": "A04:2021",
+        "apiTop10": null,
+        "asvs": "V5.1.2",
+        "wstg": "WSTG-ERRH-01"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "severity": "Low"
+      },
+      "location": "GET /en/news?id=",
+      "evidence": "Non-integer id values return HTTP 500 Error (#2); no SQL stack trace",
+      "impact": "Error oracle / availability; SQLi not confirmed",
+      "reproduction": "Compare /en/news vs /en/news?id=abc",
+      "remediation": "Allowlist positive integers; return 404 for unknown ids",
+      "proactiveControl": "C3",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-007",
+      "title": "Information disclosure via X-Powered-By PleskLin and duplicate admin headers",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.3.3",
+        "wstg": "WSTG-INFO-02"
+      },
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "Global and /corporateAdmin response headers",
+      "evidence": "X-Powered-By: PleskLin; duplicate XFO on admin; HSTS max-age only; /vendor/ returns Cloudflare 502",
+      "impact": "Stack fingerprinting and inconsistent browser security header behavior",
+      "reproduction": "curl -I /en and /corporateAdmin/site/login; GET /vendor/",
+      "remediation": "Strip X-Powered-By; consolidate headers at edge; return 403/404 for /vendor/",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-008",
+      "title": "Missing Permissions-Policy and security.txt",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "/.well-known/security.txt; response headers",
+      "evidence": "No Permissions-Policy header; security.txt returns Cloudflare interstitial HTML rather than RFC 9116 text",
+      "impact": "Missing browser feature restrictions and disclosure contact channel",
+      "reproduction": "curl -I /en ; curl /.well-known/security.txt",
+      "remediation": "Add Permissions-Policy and RFC 9116 security.txt",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-009",
+      "title": "Prior High — obfuscated /ckfinder/SADF.php admin login beacon (mitigated)",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.2.1",
+        "wstg": "WSTG-CONF-05"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "GET /ckfinder/SADF.php?DASf=1 (formerly called from /corporateAdmin/site/login)",
+      "evidence": "Admin login HTML has no SADF references; anonymous GET returns HTTP 403 Forbidden (stable since 2026-08-09; was 200 empty body on 2026-08-02)",
+      "impact": "Public beacon/webshell indicator removed from login path; forensic host closure still recommended",
+      "reproduction": "1) View-source admin login for SADF.php 2) GET /ckfinder/SADF.php?DASf=1 3) Observe 403",
+      "remediation": "Confirm host-level removal; review logs; rotate admin sessions if compromise was suspected; FIM on /ckfinder",
+      "proactiveControl": "C5",
+      "status": "mitigated",
+      "priority": 1
+    },
+    {
+      "id": "F-010",
+      "title": "Staff Outlook Web Access link exposed in public navigation",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4",
+        "wstg": "WSTG-INFO-02"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "https://mctmail.omanairports.co.om/owa/ (nav link)",
+      "evidence": "Staff e-Mail dropdown on public site; OWA host timed out from auditor",
+      "impact": "Aids phishing recon against staff mail",
+      "reproduction": "Inspect public nav for mctmail OWA href",
+      "remediation": "Move staff links to intranet; enforce MFA on OWA",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 4
+    },
+    {
+      "id": "F-011",
+      "title": "SEO cloaking / crawler differential — no cloaking confirmed",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.1",
+        "wstg": "WSTG-INFO-01"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "/en /ar /corporateAdmin/site/login",
+      "evidence": "Matching titles/sizes across Googlebot/Bingbot/browser on /en and /ar; raw hash diffs normalize to CSRF tokens; no spam in HTML/sitemap (444 URLs); intermittent CF challenges are not cloaking",
+      "impact": "None — control check passed",
+      "reproduction": "node scripts/crawler-differential.mjs <urls>; normalize CSRF tokens before scoring cloaking",
+      "remediation": "Continue periodic site: spam monitoring",
+      "proactiveControl": "C5",
+      "status": "closed",
+      "priority": 4
+    },
+    {
+      "id": "F-012",
+      "title": "Legacy Universal Analytics property IDs still embedded",
+      "owasp": {
+        "top10": "A06:2021",
+        "apiTop10": null,
+        "asvs": "V14.2",
+        "wstg": null
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "UA-123318937-2 / UA-123318937-3 in page templates",
+      "evidence": "gtag config UA-* scripts still present on home and contact",
+      "impact": "Stale third-party analytics / privacy hygiene",
+      "reproduction": "View-source home/contact for UA- properties",
+      "remediation": "Migrate to GA4 or remove",
+      "proactiveControl": "C6",
+      "status": "open",
+      "priority": 4
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 3,
+    "info": 4
+  },
+  "seoCloaking": {
+    "performed": true,
+    "cloakingDetected": false,
+    "spamOnSiteDetected": false,
+    "notes": "Crawler differential raw CONTENT_DIVERGENCE attributed to per-request CSRF tokens after normalization on /en and /ar; sitemap (444 URLs) contained no spam keywords; intermittent Cloudflare challenge pages are not SEO cloaking"
+  },
+  "deltaFromPriorAudit": {
+    "priorDate": "2026-08-09",
+    "mitigated": [
+      "Prior F-001 SADF.php admin-login beacon — remains mitigated publicly (HTTP 403; no login reference)"
+    ],
+    "stillOpenHigh": [
+      "Public /corporateAdmin authentication"
+    ],
+    "notes": [
+      "CKFinder version fingerprinted as 2.4.1",
+      "/vendor/ observed as Cloudflare HTTP 502 (previously not readable/403)"
+    ]
+  },
+  "artifacts": [
+    "audit-artifacts/crawler-differential-*.json",
+    "audit-artifacts/spam-site-queries-omanairports.co.om-*.json"
+  ]
+}

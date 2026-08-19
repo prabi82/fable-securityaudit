@@ -1,0 +1,6 @@
+# Raw live-audit capture artifacts (large) — do not commit
+audit-artifacts/
+
+# Baseline scanner output on this skill repo (not airport deliverables)
+SECURITY-AUDIT-FINDINGS.json
+findings.json

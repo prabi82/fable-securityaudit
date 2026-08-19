@@ -1,0 +1,257 @@
+{
+  "audit": {
+    "project": "DUQM",
+    "airportLabel": "DUQM",
+    "primaryUrl": "https://www.duqmairport.co.om",
+    "auditor": "fable-securityaudit",
+    "date": "2026-08-19",
+    "timezone": "Asia/Muscat",
+    "asvsLevel": "L2",
+    "detectedStacks": ["php-yii2-advanced", "cloudflare", "plesk"],
+    "verdict": "CONDITIONAL GO",
+    "verdictRationale": "No Critical findings. High F-001 (public DuqmAdmin login) has interim reCAPTCHA v3 + CSRF + Cloudflare mitigations but lacks VPN/IP allowlist/MFA required for ASVS L2 airport CMS. Medium findings on login 500 disclosure and CSP unsafe-inline. HSTS present without includeSubDomains/preload (F-010). No confirmed SEO cloaking or on-site spam.",
+    "priorAudit": "2026-08-12",
+    "dynamicTesting": "performed-non-destructive"
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "title": "Yii2 admin login publicly exposed at /duqumAdmin/site/login",
+      "owasp": {
+        "top10": "A01:2021",
+        "top10Secondary": "A07:2021",
+        "apiTop10": null,
+        "asvs": "V2.1 / V4.1 / V14.4.3",
+        "wstg": "WSTG-CONF-06, WSTG-ATHN-04"
+      },
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "severity": "High"
+      },
+      "location": "GET https://www.duqmairport.co.om/duqumAdmin/site/login",
+      "evidence": "HTTP 200 Sign In form with LoginForm[username]/LoginForm[password], _csrf-backend, reCAPTCHA v3 sitekey 6LcnG2st…; cookies advanced-backend/_csrf-backend Secure;HttpOnly;SameSite=Lax; browser shows DuqmAdmin + Protected by reCAPTCHA",
+      "impact": "Internet-scale credential stuffing against airport CMS administrators; post-auth content integrity risk.",
+      "reproduction": "Open /duqumAdmin/site/login unauthenticated; confirm DuqmAdmin Sign In UI. Do not attempt password guessing.",
+      "remediation": "Restrict /duqumAdmin and /backend/web via Cloudflare Access/VPN/IP allowlist; enforce MFA; prefer separate admin hostname.",
+      "proactiveControl": "C1",
+      "status": "open",
+      "priority": 1
+    },
+    {
+      "id": "F-002",
+      "title": "Invalid admin login POST returns HTTP 500 with Yii backend disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V7.4.1, V14.3.2",
+        "wstg": "WSTG-ERRH-01, WSTG-ERRH-02"
+      },
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Medium"
+      },
+      "location": "POST https://www.duqmairport.co.om/duqumAdmin/site/login",
+      "evidence": "Single probe with invalid g-recaptcha-response → HTTP 500 title Error (#2); body references /backend/web/css/site.css, Version 2.0, AdminLTE 2.4.18. Artifact: audit-artifacts/DUQM-2026-08-19/admin-post.html",
+      "impact": "Information disclosure of Yii backend layout/version; noisy failure mode under bot traffic.",
+      "reproduction": "GET login for CSRF; POST nonexistent user + invalid password + invalid reCAPTCHA token once; observe 500 Yii error page.",
+      "remediation": "Return generic auth/CAPTCHA failure on login form; disable debug chrome; do not expose /backend/web paths or Version strings on auth failures.",
+      "proactiveControl": "C10",
+      "status": "open",
+      "priority": 2
+    },
+    {
+      "id": "F-003",
+      "title": "Content-Security-Policy allows unsafe-inline scripts/styles",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.4.3",
+        "wstg": "WSTG-CONF-02, WSTG-CLNT-03"
+      },
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "severity": "Medium"
+      },
+      "location": "Response headers on /, /en, /ar, /duqumAdmin/site/login",
+      "evidence": "script-src and style-src include 'unsafe-inline' alongside self and selected CDNs",
+      "impact": "Weakens XSS containment if a content injection sink appears.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/ | grep -i content-security-policy",
+      "remediation": "Replace unsafe-inline with nonces/hashes; prefer strict-dynamic where compatible.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 3
+    },
+    {
+      "id": "F-004",
+      "title": "X-Powered-By PleskLin technology disclosure",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.3.3",
+        "wstg": "WSTG-INFO-08"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "HTTP response headers",
+      "evidence": "x-powered-by: PleskLin on HTML responses behind Cloudflare",
+      "impact": "Fingerprinting aid for Plesk/PHP-targeted scanning.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/ | grep -i x-powered-by",
+      "remediation": "Disable X-Powered-By / Plesk header injection at origin.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 4
+    },
+    {
+      "id": "F-005",
+      "title": "Public /backend/web/ discloses Yii2 Advanced backend layout",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.5.1",
+        "wstg": "WSTG-INFO-02, WSTG-CONF-06"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "severity": "Low"
+      },
+      "location": "GET https://www.duqmairport.co.om/backend/web/",
+      "evidence": "HTTP 200 Sign In title; same DuqmAdmin login surface; robots.txt Disallow /backend/",
+      "impact": "Minor reconnaissance confirming Yii2 Advanced URL layout.",
+      "reproduction": "curl -sI -L https://www.duqmairport.co.om/backend/web/",
+      "remediation": "Block /backend/ at edge for unauthenticated internet clients.",
+      "proactiveControl": "C5",
+      "status": "open",
+      "priority": 4
+    },
+    {
+      "id": "F-006",
+      "title": "Aging AdminLTE 2.4.18 on admin login surface",
+      "owasp": {
+        "top10": "A06:2021",
+        "apiTop10": null,
+        "asvs": "V14.2.1",
+        "wstg": "WSTG-INFO-02"
+      },
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "severity": "Low"
+      },
+      "location": "cdnjs admin-lte/2.4.18 assets on /duqumAdmin/site/login",
+      "evidence": "AdminLTE.min.css and adminlte.min.js version 2.4.18 from cdnjs",
+      "impact": "Outdated UI framework may carry known issues if used beyond login shell.",
+      "reproduction": "View-source admin login; note admin-lte/2.4.18 URLs",
+      "remediation": "Upgrade AdminLTE to a supported release; inventory CDN pins.",
+      "proactiveControl": "C2",
+      "status": "open",
+      "priority": 6
+    },
+    {
+      "id": "F-007",
+      "title": "Residual /ckfinder/SADF.php path present (HTTP 403)",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V14.5.1",
+        "wstg": "WSTG-CONF-05"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "GET https://www.duqmairport.co.om/ckfinder/SADF.php",
+      "evidence": "HTTP 403 Forbidden Plesk error page; no SADF AJAX beacon on admin login",
+      "impact": "Path attracts scanners; no active execution observed this run.",
+      "reproduction": "curl -sI https://www.duqmairport.co.om/ckfinder/SADF.php",
+      "remediation": "Remove unused ckfinder/SADF artifacts; keep edge deny rules.",
+      "proactiveControl": "C5",
+      "status": "mitigated",
+      "priority": 7
+    },
+    {
+      "id": "F-008",
+      "title": "Crawler differential benign variance only (not cloaking)",
+      "owasp": {
+        "top10": "A05:2021",
+        "apiTop10": null,
+        "asvs": "n/a",
+        "wstg": "WSTG-INFO-02"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "/, /en, /ar, /duqumAdmin/site/login",
+      "evidence": "Raw UA hashes diverge; after CSRF/height/cache-buster normalization, browser vs Googlebot hashes identical; spam=false; titles match",
+      "impact": "None — not SEO cloaking.",
+      "reproduction": "node scripts/crawler-differential.mjs <url>; normalize bodies and compare SHA-256",
+      "remediation": "Continue scheduled differentials with normalization.",
+      "proactiveControl": "C5",
+      "status": "cleared",
+      "priority": 8
+    },
+    {
+      "id": "F-009",
+      "title": "Indexed-spam SERP checks partially limited; on-page + Bing spam terms clean",
+      "owasp": {
+        "top10": "A04:2021",
+        "apiTop10": null,
+        "asvs": "n/a",
+        "wstg": "n/a"
+      },
+      "cvss": {
+        "score": 0.0,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "severity": "Info"
+      },
+      "location": "Public HTML + search engines for duqmairport.co.om",
+      "evidence": "On-page clean of KLIK365/POLA777/gacor/judi/casino; Google SERP CAPTCHA; Bing HTML site: spam-term queries show no duqmairport results",
+      "impact": "No confirmed indexed-spam incident; Google visibility incomplete due to CAPTCHA.",
+      "reproduction": "rg spam brands on HTML; Bing site: queries; browser review",
+      "remediation": "Monitor Search Console; keep admin isolation (F-001).",
+      "proactiveControl": "C5",
+      "status": "cleared",
+      "priority": 8
+    },
+    {
+      "id": "F-010",
+      "title": "HSTS present without includeSubDomains or preload",
+      "owasp": {
+        "top10": "A02:2021",
+        "top10Secondary": "A05:2021",
+        "apiTop10": null,
+        "asvs": "V9.1.1 / V14.4.5",
+        "wstg": "WSTG-CONF-07"
+      },
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "severity": "Low"
+      },
+      "location": "Strict-Transport-Security response header",
+      "evidence": "strict-transport-security: max-age=31536000 (no includeSubDomains; no preload)",
+      "impact": "Subdomains not covered by HSTS; not preload-eligible.",
+      "reproduction": "curl -sSI https://www.duqmairport.co.om/ | grep -i strict-transport",
+      "remediation": "After subdomain HTTPS audit: max-age=31536000; includeSubDomains; preload",
+      "proactiveControl": "C8",
+      "status": "open",
+      "priority": 5
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 3,
+    "info": 4
+  }
+}
